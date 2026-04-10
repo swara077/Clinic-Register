@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Register - Hospital Patient & Visit Tracker</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        nav {
+            background-color: rgba(255,255,255,0.1);
+            padding: 1rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        nav select {
+            background-color: #fff;
+            color: #333;
+            border: none;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        nav select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        nav select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.5);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        .section {
+            display: none;
+            background-color: rgba(255,255,255,0.95);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 600px;
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+        input, button {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        button {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            text-align: left;
+        }
+        th {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e3f2fd;
+        }
+        .message {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .visit-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .visit-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #3498db;
+        }
+        .monthly-result {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .monthly-result p {
+            margin: 0.5rem 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+            nav select {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏥 Clinic Register</h1>
+        <p>Hospital Patient & Visit Tracker</p>
+    </header>
+    <nav>
+        <select id="menuSelect" onchange="showSection(this.value)">
+            <option value="">Select an option</option>
+            <option value="register">Register Patient</option>
+            <option value="addVisit">Add Visit</option>
+            <option value="search">Search Patient</option>
+            <option value="list">List Patients</option>
+            <option value="frequent">Frequent Visitors</option>
+            <option value="monthly">Monthly Visits</option>
+        </select>
+    </nav>
+    <div class="container">
+        <div id="register" class="section active">
+            <h2>👤 Register New Patient</h2>
+            <form id="registerForm">
+                <div>
+                    <label for="patientID">Patient ID:</label>
+                    <input type="text" id="patientID" required>
+                </div>
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div>
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" min="1" max="150" required>
+                </div>
+                <div>
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" required>
+                </div>
+                <div class="full-width">
+                    <button type="submit">Register Patient</button>
+                </div>
+            </form>
+            <div id="registerMessage"></div>
+        </div>
+
+        <div id="addVisit" class="section">
+            <h2>📅 Add Visit Record</h2>
+            <form id="visitForm">
+                <div>
+                    <label for="visitPatientID">Patient ID:</label>
+                    <input type="text" id="visitPatientID" required>
+                </div>
+                <div>
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="full-width">
+                    <label for="diagnosis">Diagnosis:</label>
+                    <input type="text" id="diagnosis" required>
+                </div>
+                <div class="full-width">
+                    <label for="prescription">Prescription:</label>
+                    <input type="text" id="prescription">
+                </div>
+                <div class="full-width">
+                    <button type="submit">Add Visit</button>
+                </div>
+            </form>
+            <div id="visitMessage"></div>
+        </div>
+
+        <div id="search" class="section">
+            <h2>🔍 Search Patient & Visit History</h2>
+            <form id="searchForm">
+                <div>
+                    <label for="searchID">Patient ID:</label>
+                    <input type="text" id="searchID" required>
+                </div>
+                <div>
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+            <div id="searchResult"></div>
+        </div>
+
+        <div id="list" class="section">
+            <h2>📋 All Registered Patients</h2>
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="frequent" class="section">
+            <h2>⭐ Frequent Visitors Report</h2>
+            <form id="frequentForm">
+                <div>
+                    <label for="visitThreshold">Minimum visits:</label>
+                    <input type="number" id="visitThreshold" min="0" required>
+                </div>
+                <div>
+                    <button type="submit">Generate Report</button>
+                </div>
+            </form>
+            <table id="frequentTable">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Visits</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="monthly" class="section">
+            <h2>📊 Total Visits This Month</h2>
+            <div id="monthlyResult" class="monthly-result"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
